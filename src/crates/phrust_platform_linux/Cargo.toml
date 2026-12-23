@@ -1,5 +1,5 @@
 [package]
-name = "phrust_linux"
+name = "phrust_platform_linux"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/phrust_linux"]
+members = ["crates/phrust_platform_linux"]
 
 [workspace.package]
 version = "0.1.0"
@@ -16,7 +16,7 @@ repository = "https://github.com/moveranda/phrust"
 # Workspace member crates
 #
 
-phrust_linux = { path = "crates/phrust_linux", default-features = false }
+phrust_platform_linux = { path = "crates/phrust_platform_linux", default-features = false }
 
 #
 # External dependencies
