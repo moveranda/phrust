@@ -3,21 +3,29 @@ name = "phrust_platform_linux"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
-authors.workspace = true
 repository.workspace = true
+license.workspace = true
+
+[features]
+default = ["wayland"]
+wayland = [
+  "dep:rustix",
+  "dep:wayland-backend",
+  "dep:wayland-client",
+  "dep:wayland-protocols",
+]
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
+rustix = { workspace = true, features = ["event", "fs"], optional = true }
 wayland-backend = { workspace = true, features = [
-    "client_system",
-    "dlopen",
+  "client_system",
+  "dlopen",
 ], optional = true }
 
 wayland-client = { workspace = true, optional = true }
-
 wayland-protocols = { workspace = true, features = [
-    "client",
-    "unstable",
+  "client",
+  "unstable",
 ], optional = true }
 
 [lints]

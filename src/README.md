@@ -4,9 +4,10 @@ The Cargo workspace for Phrust. Run every Rust command from this folder.
 
 ## Crates
 
-| Crate                                 | Description                                         |
-| :------------------------------------ | :-------------------------------------------------- |
-| [`phrust_linux`](crates/phrust_linux) | Linux (Wayland) platform layer. Placeholder for now. |
+| Crate                                                   | Description                                       |
+| :------------------------------------------------------ | :------------------------------------------------ |
+| [`phrust_platform_linux`](crates/phrust_platform_linux) | Linux (Wayland) platform layer: a blank window.   |
+| [`phrust_examples`](examples)                           | Runnable examples. Not published.                 |
 
 New crates go under `crates/`. Add each one to `members` and
 `[workspace.dependencies]` in `Cargo.toml`, inherit the package metadata
@@ -21,6 +22,23 @@ cargo build
 cargo test
 cargo build --profile web-release --target wasm32-unknown-unknown   # browser build
 ```
+
+## Run an example
+
+Examples live in `examples/`, one file each, listed as `[[example]]` in
+`examples/Cargo.toml`. Run one by name from this folder:
+
+```sh
+cargo run --example blank_window
+```
+
+| Example        | What it shows                                                          |
+| :------------- | :--------------------------------------------------------------------- |
+| `blank_window` | A dark blue-grey Wayland window that stays open until you close it.   |
+
+`blank_window` needs a running Wayland compositor (`WAYLAND_DISPLAY` set). To
+add an example, put `my_example.rs` in `examples/` and add an `[[example]]`
+entry with its `name` and `path`.
 
 ## Project tools
 

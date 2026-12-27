@@ -1,0 +1,9 @@
+# Tombi (TOML formatter/linter) settings for this workspace.
+
+[[schemas]]
+# The Cargo.toml schema asks for TOML v1.1, which lets the formatter split
+# inline tables over several lines. Keep Cargo manifests on TOML v1.0 so
+# `{ ... }` stays on one line.
+toml-version = "v1.0.0"
+path = "tombi://www.schemastore.org/cargo.json"
+include = ["Cargo.toml", "**/Cargo.toml"]
