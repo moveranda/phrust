@@ -25,6 +25,7 @@ rustix = "1.1.7"
 wayland-backend = "0.3.17"
 wayland-client = "0.31.15"
 wayland-protocols = "0.32.13"
+wayland-server = "0.31.14"
 
 [workspace.lints.clippy]
 doc_markdown = "warn"

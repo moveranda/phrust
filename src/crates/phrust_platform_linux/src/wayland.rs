@@ -85,10 +85,15 @@ impl WaylandWindow {
         // Connect to the Wayland compositor. Fails if no compositor is running or
         // `WAYLAND_DISPLAY` is not set.
         let connection = Connection::connect_to_env()?;
+        Self::with_connection(&connection, title, app_id)
+    }
 
+    /// Like [`new`](Self::new), on a connection the caller already opened.
+    /// The tests use it to talk to an in-process fake compositor.
+    fn with_connection(connection: &Connection, title: &str, app_id: &str) -> Result<Self, Error> {
         // Returns the global list and an `EventQueue` for the connection whose events will be
         // dispatched into `State`.
-        let (globals, queue) = registry_queue_init::<State>(&connection)?;
+        let (globals, queue) = registry_queue_init::<State>(connection)?;
 
         // A `QueueHandle`. Every new object needs one, so its future events land in this queue.
         let queue_handle = queue.handle();
@@ -153,10 +158,14 @@ impl WaylandWindow {
             let fd = guard.connection_fd();
             let mut fds = [rustix::event::PollFd::new(&fd, rustix::event::PollFlags::IN)];
             let zero = rustix::event::Timespec { tv_sec: 0, tv_nsec: 0 };
-            if rustix::event::poll(&mut fds, Some(&zero))? > 0 {
-                // Won't block: the socket has data.
+            rustix::event::poll(&mut fds, Some(&zero))?;
+            if fds[0].revents().is_empty() {
+                // Nothing arrived: dropping `guard` cancels the read.
+                drop(guard);
+            } else {
+                // Won't block: the socket has data, or hung up and `read` reports it.
                 guard.read()?;
-            } // Else: dropping `guard` cancels the read.
+            }
         }
 
         // Run the `Dispatch` impls for every queued event.
@@ -306,3 +315,6 @@ delegate_noop!(State: ignore wl_surface::WlSurface);
 delegate_noop!(State: ignore wl_shm::WlShm);
 // `wl_shm_pool` has no events at all.
 delegate_noop!(State: wl_shm_pool::WlShmPool);
+
+#[cfg(test)]
+mod tests;

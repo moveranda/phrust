@@ -28,5 +28,10 @@ wayland-protocols = { workspace = true, features = [
   "unstable",
 ], optional = true }
 
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dev-dependencies]
+# A fake compositor in the same process, so the tests need no desktop session.
+wayland-protocols = { workspace = true, features = ["server"] }
+wayland-server = { workspace = true }
+
 [lints]
 workspace = true
